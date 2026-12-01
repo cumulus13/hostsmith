@@ -62,7 +62,7 @@ jobs:
         if: matrix.musl
         run: sudo apt-get update && sudo apt-get install -y musl-tools
       - name: Build
-        run: cargo build --release --locked --target ${{ matrix.target }} -p hostsmith-server -p hostsmith-cli
+        run: cargo build --release --target ${{ matrix.target }} -p hostsmith-server -p hostsmith-cli
       - name: Package
         id: pack
         shell: bash
@@ -131,6 +131,6 @@ jobs:
             echo "CARGO_REGISTRY_TOKEN is not set - skipping crates.io publish."
             exit 0
           fi
-          cargo publish --locked -p hostsmith-core
-          cargo publish --locked -p hostsmith-server
-          cargo publish --locked -p hostsmith-cli
+          cargo publish -p hostsmith-core
+          cargo publish -p hostsmith-server
+          cargo publish -p hostsmith-cli
