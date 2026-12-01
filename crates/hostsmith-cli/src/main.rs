@@ -1,9 +1,3 @@
-//! File: crates\hostsmith-cli\src\main.rs
-//! Author: Hadi Cahyadi <cumulus13@gmail.com>
-//! Date: 2026-12-01
-//! Description: 
-//! License: MIT
-
 mod client;
 
 use std::io::{IsTerminal, Read, Write};
