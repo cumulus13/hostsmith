@@ -8,7 +8,6 @@ edition = "2021"
 license = "MIT"
 authors = ["Hadi Cahyadi <cumulus13@gmail.com>"]
 repository = "https://github.com/cumulus13/hostsmith"
-homepage = "https://github.com/cumulus13/hostsmith"
 
 [profile.release]
 lto = "thin"
