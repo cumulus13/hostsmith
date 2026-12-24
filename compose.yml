@@ -1,0 +1,40 @@
+services:
+  hostsmith:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        TZ: ${TZ:-Asia/Jakarta}
+        APP_VERSION: "0.1.7"
+    image: hostsmith:0.1.7
+    container_name: hostsmith
+    restart: unless-stopped
+    command: ["--data-dir", "/var/lib/hostsmith", "--bind", "0.0.0.0:8899"]
+    environment:
+      TZ: ${TZ:-Asia/Jakarta}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8899"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    volumes:
+      - "/var/lib/hostsmith:/var/lib/hostsmith:rw"
+      - "/etc/hosts:/etc/hosts:rw"
+    tty: true
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.3"
+          memory: 100M
+        reservations:
+          memory: 75M
+    extends:
+      file: ../logging.yml
+      service: logging-gelf
+    network_mode: host
